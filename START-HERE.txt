@@ -1,0 +1,35 @@
+CLICK AUTOMATOR PRO 2.2
+Windows 10 / 11 · x64
+
+Extract this ZIP and open ClickAutomatorPro.exe. The portable application includes Python and its GUI runtime. It runs as the current Windows user.
+
+WINDOW SIZE AND ORIENTATION
+Drag any window edge to resize the dashboard. The View menu offers Portrait, Landscape and Desktop sizes. Rotate window swaps the current width and height, within the monitor's available work area. With a tall or narrow window the cards stack. In a short or narrow window use View to switch pages. Configure and Recent runs also move into View when space is tight. Scroll to reach additional controls and drag the scrollbar under wide tables to reach their other columns. Windows can be as small as 240 by 160 client pixels at the tested scale. The dashboard remembers the last normal window size after a normal exit. Resizing preserves edits and active runs. The window controls resize the Windows app on your current monitor.
+
+FIRST RUN
+Choose Single click and leave Repeat at 1 cycle. Move the pointer over a test window and press F8. The dashboard minimizes and the first click runs after the one-second start delay. F8 toggles playback from other windows. F6 stops playback or recording. Settings lets you change either shortcut, including using the original Ctrl+X binding.
+
+SINGLE CLICK
+Follow cursor uses the live pointer. Fixed point accepts desktop X/Y coordinates or opens the screen picker. Choose left, right, middle, or a side button and single, double, or hold. Use the h, min, s and ms fields for a combined delay of 1 ms to 24 hours and the length of a hold. Position and interval variation are symmetric around the configured value. A zero offset uses the exact setting. Position variation stays within the selected monitor. Timing depends on the Windows scheduler and the target application.
+
+MULTI-TARGET
+Click the Point sequence map to append a numbered position. Use Pick on screen for a larger, zoomable view. Pick on screen captures a snapshot across the current monitors. Click to add numbered points, use the wheel to zoom, and right-drag to pan. Use points appends the new locations. Add accepts coordinates directly. Select a row and choose Edit to change its button, action, delay, hold time or offsets. Up, Down and Remove edit the order. Import and Export exchange target lists as JSON. Re-pick fixed positions after changing monitor layout.
+
+RECORD & PLAYBACK
+Select Record, then perform the workflow in another window. F8 or F6 ends the recording. The dashboard collects clicks, releases, sampled movement, wheel events and key transitions while recording. Settings lets you omit movement or keyboard input. The current recording stays in memory until you choose Save as. Type only what you intend to include in the file.
+
+Play recording uses the current recording immediately. Speed ranges from 0.5× to 10×. Use the step list to reorder or remove events. Each step carries its delay when moved. Larger recordings use pages of 100 steps. Open accepts saved scripts from this version and mouse_click/key_press JSON arrays from the uploaded app. Recent recordings lists the last 30 opened or saved paths. Old files with an unidentified key receive a step-specific error.
+
+RECENT RUNS
+Each automation mode has a Recent runs tab with its start times, durations, outcomes and details. Select a row for its details. Clear history clears that mode after confirmation. The app keeps the last 100 runs across modes in runs.json next to settings.json.
+
+RUN LIMITS AND SETTINGS
+Count runs the chosen number of cycles. One cycle means one single-click action, one entire target list, or one entire recording. Duration ends the run after the chosen number of seconds, including during a hold or recorded pause. Continuous runs until stopped. Start delay precedes the run timer.
+
+Settings includes the dashboard language, global shortcuts, start delay, automatic minimization, optional always-on-top and recording inputs. Select Save settings to apply changes. Restore defaults fills the preference controls with their original values and takes effect when you save. The app also restores the last click configuration, target list and run limits from %LOCALAPPDATA%\Click Automator Pro\settings.json after a normal exit. Recording files are saved to the locations you choose.
+
+WINDOWS BEHAVIOR
+The target must accept simulated desktop input. Windows can block input to elevated windows or the secure desktop. A shortcut already registered by another application needs a different binding. The program refuses to start a run until its stop shortcut is available. A recorded shortcut that conflicts with the current controls is identified by step number. The executable is unsigned. The dashboard supports eight languages. Some diagnostic details are in English.
+
+SOURCE AND AUDIT
+Source contains the Python modules, icon, tests and Windows build script. On Windows with 64-bit Python 3.12 installed, run Source\build.cmd to rebuild dist\ClickAutomatorPro.exe. Run the engine tests with python -m unittest discover -s tests from Source. Run python tests\gui_smoke.py on an isolated Windows desktop for the GUI regression tests. Audit.txt describes the checks actually run. Notices contains distribution licenses.

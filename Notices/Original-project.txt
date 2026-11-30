@@ -1,0 +1,2 @@
+Click Automator Pro
+The supplied Click-Automator-Pro-main.zip README declares the original project open source under the MIT License. Its application name, icon and legacy recording format are retained in this release. The archive did not include a separate license file or name a copyright holder.

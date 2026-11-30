@@ -1,0 +1,23 @@
+# Click Automator Pro 2.2.0
+
+Download **Click-Automator-Pro-2.2-Windows-x64.zip**, extract it, and start **ClickAutomatorPro.exe**. The portable release includes the runtime, source, build script, third-party notices, screenshots and audit. Use **F8** to start or toggle playback and **F6** to stop playback or recording.
+
+## Changes from 2.1
+
+- Portrait, landscape and desktop presets are available in **View**. **Rotate window** swaps the window dimensions within your monitor’s work area.
+- Cards, controls, toolbars and navigation adapt to the available space. Scrollable tables and compact navigation keep additional controls reachable.
+- Switching orientation preserves unsaved control edits and active playback. Normal exit saves the last regular window size.
+
+The 2.2 build retains configurable single clicks, ordered multi-target sequences, mouse and keyboard recording, variable playback speed, JSON import and export, customizable global shortcuts, and run history.
+
+## Verification
+
+The Windows executable passed seven standalone checks under Wine 10. The suite also passed 21 engine tests, 12 GUI tests and nine desktop integration scenarios. The GUI tests exercised all five dashboard pages at seven window sizes. Native Windows hardware and physical tablet rotation remain unverified. The executable is unsigned.
+
+**SHA-256 of the Windows ZIP**
+
+```
+7070168dbfd574e3136b3d97ab6784fa64919befd5aec870e8231161637836a7
+```
+
+[Installation](https://socialmania99.github.io/Click-Automator-Pro/install.html) · [Guides](https://socialmania99.github.io/Click-Automator-Pro/guides.html) · [Privacy policy](https://socialmania99.github.io/Click-Automator-Pro/privacy.html)

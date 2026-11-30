@@ -1,96 +1,53 @@
-🖱️ Click Automator Pro
+# Click Automator Pro
 
-Click Automator Pro is a high-performance Python-based automation utility designed to record complex mouse and keyboard sequences and play them back with precision. It features a modern GUI that stays pinned on top of other applications, making it ideal for gaming, repetitive data entry, and workflow automation.
+A portable Windows x64 app for repeating clicks, visiting screen positions in order, and recording and replaying mouse and keyboard workflows. The dashboard adapts to desktop, portrait and landscape windows.
 
+**[Download version 2.2 for Windows x64](https://github.com/Socialmania99/Click-Automator-Pro/releases/download/v2.2.0/Click-Automator-Pro-2.2-Windows-x64.zip)** · [Project website](https://socialmania99.github.io/Click-Automator-Pro/) · [Release notes](https://github.com/Socialmania99/Click-Automator-Pro/releases/tag/v2.2.0)
 
+![Click Automator Pro desktop dashboard](docs/assets/Dashboard.png)
 
-✨ Features
+## Install and try one click
 
-Dual-Input Recording: Captures both mouse movements/clicks and keyboard strokes simultaneously.
+1. On 64-bit Windows 10 or 11, download the Windows ZIP above. Right-click it and choose **Extract All**.
+2. Open **ClickAutomatorPro.exe** in the extracted folder. Python and the GUI runtime are included.
+3. Open a blank Notepad window. In **Single click**, choose **Follow current cursor** and set **Repeat** to one cycle.
+4. Point into the document and press **F8**. The default start delay is one second. **F6** stops an active run or recording. You can change both shortcuts in Settings.
 
-Speed Control: Adjustable playback speed from 0.5x (slow-motion) up to 10.0x (ultra-fast).
+[Installation and SHA-256 verification](https://socialmania99.github.io/Click-Automator-Pro/install.html)
 
-Intelligent Looping: Set a specific repeat count or use 0 for infinite loops.
+## What you can automate
 
-Global Hotkey: Use Ctrl + X to instantly start or stop the automation from anywhere.
+| Mode | Controls |
+| --- | --- |
+| Single click | Follow the cursor or pick a fixed point. Choose left, middle, right or a side button, single, double or hold, and a fixed or randomized interval. |
+| Multi-target | Pick numbered positions, reorder them, set per-target actions and delays, and import or export the sequence as JSON. |
+| Record & playback | Capture mouse and optional keyboard input, edit the steps, save recordings, and replay them at 0.5× to 10× speed. |
 
-Super-Pinning: Stays on top of other windows (even high-priority apps) using native Windows API.
+Run for a set number of cycles, stop after a duration, or continue until stopped. Each mode has recent run history. Resize the dashboard freely or use **View → Portrait**, **Landscape**, **Desktop** or **Rotate window**. Settings include always-on-top, automatic minimization and eight interface languages.
 
-Portable Storage: Save and load your automation sequences as lightweight .json files.
+## Documentation
 
+- [Workflow guides](https://socialmania99.github.io/Click-Automator-Pro/guides.html)
+- [Controls, file formats and troubleshooting](https://socialmania99.github.io/Click-Automator-Pro/docs.html)
+- [Privacy policy and local data removal](https://socialmania99.github.io/Click-Automator-Pro/privacy.html)
+- [Offline quick start](START-HERE.txt)
+- [2.2 verification report](docs/assets/audit-2.2.txt)
+- [Maintainer publishing guide](PUBLISHING.md)
 
+## Develop on Windows
 
-📥 Download
+Install 64-bit Python 3.12 with Tcl/Tk. From the repository root in PowerShell, run
 
-You can download the standalone **Click Automator Pro** executable via the secure link below:
+```powershell
+py -3.12 -m venv .venv
+.\.venv\Scripts\python.exe -m pip install -r requirements.txt
+.\.venv\Scripts\python.exe main.py
+```
 
-[🚀 Download Click Automator Pro (v1.0.0)](https://mega.nz/file/TLoBDCRA#xJ_3ZuiIbT3L5Cp-V0LLUwu3R5lXcPb9daDlsgnRJvc)
+Run the engine tests with `py -3.12 -m unittest discover -s tests`. Run `.\.venv\Scripts\python.exe tests\gui_smoke.py` on an isolated Windows desktop for the GUI tests. Run `.\build.cmd` to produce `dist\ClickAutomatorPro.exe`.
 
----
+## Privacy and license
 
-🛠️ How to Run:
-1. Download the `ClickAutomator_Pro.exe` from the link above.
-2. **Right-click** the file and select **"Run as Administrator"** (Required for automation to work in games/system windows).
-3. If Windows Defender shows a "Windows protected your PC" popup, click **More Info** -> **Run Anyway**.
+The app processes input locally. Recordings can contain typed text. Stop capture before entering sensitive information. Settings and recent runs live in `%LOCALAPPDATA%\Click Automator Pro`. Saved recording files live where you choose.
 
-
-
-🚀 Getting Started
-
-Installation
-
-If you are running the source code, install the required dependencies:
-
-`````Bash
-
-pip install pynput
-
-`````
-How to Use
-Record: Click Start Recording, perform your actions, then click Stop Recording.
-
-Save: Click Save Latest Recording to name and store your automation.
-
-Load: Click Select JSON File to choose a sequence for playback.
-
-Execute: Press Ctrl + X to start the playback. Press Ctrl + X again to stop it immediately.
-
-
-
-🛠️ Technical Details
-
-Language: Python 3.x
-
-Libraries: tkinter (UI), pynput (Input Control), threading (Non-blocking execution).
-
-Binary Build: Compiled using PyInstaller.
-
-Platform: Optimized for Windows (includes ctypes for user32.dll window management).
-
-
-
-📦 Building the Executable
-
-To create your own standalone .exe, run the following command in your Windows terminal:
-
-
-`````Bash
-
-pyinstaller --noconfirm --onefile --windowed --name "ClickAutomator_Pro" --hidden-import "pynput.keyboard._win32" --hidden-import "pynput.mouse._win32" --hidden-import "pynput.platforms.common" main.py
-
-`````
-
-⚠️ Safety & Requirements
-
-Administrator Rights: For the clicker to work inside games or system tools (like Task Manager), right-click the .exe and select Run as Administrator.
-
-Windowed Mode: Always-on-top works best when games are in Windowed or Borderless Windowed mode.
-
-Security: Some antivirus software may flag the app because it "hooks" into mouse and keyboard inputs. This is a false positive; you may need to add an exclusion.
-
-
-
-📜 License
-
-This project is open-source and available under the MIT License.
-
+The original project README identifies the project license as MIT. The bundled dependency licenses and original project notice are in [Notices](Notices).

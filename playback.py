@@ -1,49 +1,146 @@
+"""Interruptible execution. The UI owns one immutable job at a time."""
+
+import random
 import time
-import json
-from pynput import mouse, keyboard
+from dataclasses import dataclass
 
-def play_file(filepath, repeat_count, speed_factor, stop_event):
-    mouse_ctrl = mouse.Controller()
-    kb_ctrl = keyboard.Controller()
 
-    try:
-        with open(filepath, 'r') as f:
-            events = json.load(f)
-    except:
-        return
+@dataclass(frozen=True)
+class Plan:
+    mode: str
+    rows: tuple
+    repeats: int = 1  # zero means continuous
+    seconds: float = 0
+    speed: float = 1
+    follow: bool = False
+    delay: float = 0
 
-    iterations = 0
-    while True:
-        # 0 in repeat_count means infinite loop
-        if repeat_count != 0 and iterations >= repeat_count:
-            break
-            
-        last_time = 0
-        for event in events:
-            if stop_event.is_set():
-                return
 
-            # Speed calculation: Dividing the original delay by speed factor
-            original_delay = event['time'] - last_time
-            adjusted_delay = original_delay / speed_factor
-            
-            time.sleep(max(0, adjusted_delay))
-            last_time = event['time']
+class Finished(Exception):
+    pass
 
-            if event['type'] == 'mouse_click':
-                mouse_ctrl.position = (event['x'], event['y'])
-                btn = mouse.Button.left if 'left' in event['button'] else mouse.Button.right
-                mouse_ctrl.click(btn)
-            
-            elif event['type'] == 'key_press':
-                try:
-                    if event['key'].startswith('Key.'):
-                        key_attr = event['key'].split('.')[1]
-                        key_to_use = getattr(keyboard.Key, key_attr)
+
+class Runner:
+    def __init__(self, plan, device, stop, clock=time.monotonic):
+        if not plan.rows:
+            raise ValueError("Add a target or a recording first.")
+        self.plan, self.device, self.stop, self.clock = plan, device, stop, clock
+        self.deadline = None
+        self.cycles = 0
+        self.phase = "Starting"
+        self.held = {}
+        self.last_pointer = self.origin = None
+
+    def check(self):
+        if self.stop.is_set() or (
+            self.deadline is not None and self.clock() >= self.deadline
+        ):
+            raise Finished
+
+    def wait(self, seconds):
+        self.check()
+        if self.deadline is not None:
+            seconds = min(seconds, self.deadline - self.clock())
+        if seconds > 0:
+            self.stop.wait(seconds)
+        self.check()
+
+    def press(self, kind, token):
+        self.check()
+        self.device.switch(kind, token, True)
+        self.held[kind, token] = None
+
+    def release(self, kind, token):
+        ident = kind, token
+        if ident in self.held:
+            self.device.switch(kind, token, False)
+            del self.held[ident]
+
+    def release_all(self):
+        failure = None
+        for kind, token in reversed(tuple(self.held)):
+            try:
+                self.release(kind, token)
+            except OSError as exc:
+                failure = exc
+        if failure:
+            raise failure
+
+    def click(self, target):
+        if self.plan.follow:
+            position = self.device.position()
+            if position != self.last_pointer or self.origin is None:
+                self.origin = position
+            x, y = self.origin
+        else:
+            x, y = target.x, target.y
+        if target.radius:
+            x, y = self.device.offset(
+                x,
+                y,
+                random.randint(-target.radius, target.radius),
+                random.randint(-target.radius, target.radius),
+            )
+        if not self.plan.follow or target.radius:
+            self.last_pointer = self.device.move(x, y)
+        clicks = 2 if target.action == "double" else 1
+        for i in range(clicks):
+            if i:
+                self.wait(0.045)
+            self.press("mouse", target.button)
+            if target.action == "hold":
+                self.wait(target.hold / 1000)
+            self.release("mouse", target.button)
+
+    def event(self, ev):
+        kind = ev["type"]
+        if "x" in ev:
+            self.device.move(ev["x"], ev["y"])
+        if kind in ("down", "click"):
+            self.press("mouse", ev["button"])
+        if kind in ("up", "click"):
+            self.release("mouse", ev["button"])
+        if kind == "wheel":
+            self.device.wheel(ev["axis"], ev["delta"])
+        if kind in ("key_down", "key_up", "tap_key"):
+            key = (ev["vk"], ev.get("scan", 0), ev.get("ext", 0))
+            if kind != "key_up":
+                self.press("key", key)
+            if kind != "key_down":
+                self.release("key", key)
+        if kind == "tap_text":
+            self.device.text(ev["text"])
+
+    def run(self):
+        p = self.plan
+        try:
+            self.wait(p.delay)
+            self.phase = "Running"
+            if p.seconds:
+                self.deadline = self.clock() + p.seconds
+            while not p.repeats or self.cycles < p.repeats:
+                cycle_start = self.clock()
+                scheduled = cycle_start
+                for i, row in enumerate(p.rows):
+                    self.check()
+                    if p.mode == "recording":
+                        scheduled += row["ms"] / (1000 * p.speed)
+                        self.wait(scheduled - self.clock())
+                        self.event(row)
                     else:
-                        key_to_use = event['key']
-                    kb_ctrl.press(key_to_use)
-                    kb_ctrl.release(key_to_use)
-                except:
-                    pass
-        iterations += 1
+                        self.click(row)
+                        final = self.cycles + 1 == p.repeats and i == len(p.rows) - 1
+                        if not final:
+                            interval = row.interval + random.randint(
+                                -row.jitter, row.jitter
+                            )
+                            self.wait(max(1, interval) / 1000)
+                self.release_all()
+                self.cycles += 1
+                if not p.repeats or self.cycles < p.repeats:
+                    self.wait(0.001 - (self.clock() - cycle_start))
+        except Finished:
+            pass
+        finally:
+            self.release_all()
+        return self.cycles
