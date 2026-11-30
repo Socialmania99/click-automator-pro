@@ -1,8 +1,8 @@
-Click Automator Pro 2.2.0 for Windows x64
+Click Automator Pro v2.0 for Windows x64
 Responsive dashboard audit, 30 November 2026
 
 Windows executable SHA-256
-edec227d267a2b4ffb9e77175b7c76c71b2d6a37c05eeeef34a68a3e61a813ca
+55af6b26a991e1251288ec2aa9310e5fb4b2b09db87ab46b112e8fd82c62796f
 
 Test environment
 Windows x64 CPython, Tcl/Tk and the standalone PyInstaller executable running under Wine 10. The screenshots inside the ZIP were captured from the packaged app. Physical Windows tablets, mixed-DPI monitors and native Windows 10/11 hardware were not tested. The executable is unsigned.
@@ -32,3 +32,5 @@ PASS standalone window reflow Landscape 740 390
 PASS standalone default profile applied one left click through global F8
 PASS packaged per-mode history and fresh 100 ms profile
 PASS packaged exit, persisted settings and released resources
+
+The v2.0 executable version resource was updated after the functional audit. Its bundled application payload was verified byte-for-byte against the tested build.

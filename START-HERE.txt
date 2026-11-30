@@ -1,4 +1,4 @@
-CLICK AUTOMATOR PRO 2.2
+CLICK AUTOMATOR PRO v2.0
 Windows 10 / 11 · x64
 
 Extract this ZIP and open ClickAutomatorPro.exe. The portable application includes Python and its GUI runtime. It runs as the current Windows user.

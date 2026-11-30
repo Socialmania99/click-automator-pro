@@ -12,8 +12,8 @@ The repository kit has a `repository` folder containing the source, README, rele
 
 ## Release the Windows ZIP
 
-1. Test the Windows source and build using the root README. For the supplied 2.2 release, use the verified Windows ZIP and checksum from the kit.
-2. Under **Releases**, create a release tagged `v2.2.0` at the matching source commit. Use `RELEASE-NOTES.md` for the description. Attach the Windows ZIP and `SHA256SUMS.txt`. Publish the release. For a later build, create a new version and checksum.
+1. Test the Windows source and build using the root README. For the supplied v2.0 release, use the verified Windows ZIP and checksum from the kit.
+2. Under **Releases**, create a release tagged `v2.0` at the matching source commit. Use `RELEASE-NOTES.md` for the description. Attach the Windows ZIP and `SHA256SUMS.txt`. Publish the release. For a later build, create a new version and checksum.
 3. Match the versioned release URLs, file names and SHA-256 references in the README and website to that exact release. Verify that the downloaded asset’s SHA-256 matches the published checksum.
 
 ## Repository About fields
@@ -23,3 +23,7 @@ Portable Windows click automation with configurable mouse actions, ordered targe
 
 **Website**  
 https://socialmania99.github.io/Click-Automator-Pro/
+
+## Chrome extension
+
+[Download the browser extension](https://github.com/Socialmania99/Click-Automator-Pro/releases/download/v2.0/Click-Automator-Pro-v2.0-Chrome.zip) or load the [extension folder](extension) unpacked. See the [installation, controls, limits and privacy guide](extension/README.md). Attach Click-Automator-Pro-v2.0-Chrome.zip alongside the Windows ZIP when publishing v2.0.

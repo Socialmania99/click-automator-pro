@@ -2,7 +2,7 @@
 
 A portable Windows x64 app for repeating clicks, visiting screen positions in order, and recording and replaying mouse and keyboard workflows. The dashboard adapts to desktop, portrait and landscape windows.
 
-**[Download version 2.2 for Windows x64](https://github.com/Socialmania99/Click-Automator-Pro/releases/download/v2.2.0/Click-Automator-Pro-2.2-Windows-x64.zip)** · [Project website](https://socialmania99.github.io/Click-Automator-Pro/) · [Release notes](https://github.com/Socialmania99/Click-Automator-Pro/releases/tag/v2.2.0)
+**[Download version v2.0 for Windows x64](https://github.com/Socialmania99/Click-Automator-Pro/releases/download/v2.0/Click-Automator-Pro-v2.0-Windows-x64.zip)** · [Project website](https://socialmania99.github.io/Click-Automator-Pro/) · [Release notes](https://github.com/Socialmania99/Click-Automator-Pro/releases/tag/v2.0)
 
 ![Click Automator Pro desktop dashboard](docs/assets/Dashboard.png)
 
@@ -31,7 +31,7 @@ Run for a set number of cycles, stop after a duration, or continue until stopped
 - [Controls, file formats and troubleshooting](https://socialmania99.github.io/Click-Automator-Pro/docs.html)
 - [Privacy policy and local data removal](https://socialmania99.github.io/Click-Automator-Pro/privacy.html)
 - [Offline quick start](START-HERE.txt)
-- [2.2 verification report](docs/assets/audit-2.2.txt)
+- [v2.0 verification report](docs/assets/audit-v2.0.txt)
 - [Maintainer publishing guide](PUBLISHING.md)
 
 ## Develop on Windows
@@ -51,3 +51,7 @@ Run the engine tests with `py -3.12 -m unittest discover -s tests`. Run `.\.venv
 The app processes input locally. Recordings can contain typed text. Stop capture before entering sensitive information. Settings and recent runs live in `%LOCALAPPDATA%\Click Automator Pro`. Saved recording files live where you choose.
 
 The original project README identifies the project license as MIT. The bundled dependency licenses and original project notice are in [Notices](Notices).
+
+## Chrome extension
+
+[Download the browser extension](https://github.com/Socialmania99/Click-Automator-Pro/releases/download/v2.0/Click-Automator-Pro-v2.0-Chrome.zip) or load the [extension folder](extension) unpacked. See the [installation, controls, limits and privacy guide](extension/README.md). Attach Click-Automator-Pro-v2.0-Chrome.zip alongside the Windows ZIP when publishing v2.0.
