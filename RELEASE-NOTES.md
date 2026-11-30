@@ -25,11 +25,3 @@ c295b0281feea367633204eeb7d865380fbf43a7d7d5066880e440891fa553d3
 ## Chrome extension
 
 [Download the browser extension](https://github.com/Socialmania99/Click-Automator-Pro/releases/download/v2.0/Click-Automator-Pro-v2.0-Chrome.zip) or load the [extension folder](extension) unpacked. See the [installation, controls, limits and privacy guide](extension/README.md). The extension ZIP is attached to this release.
-
-## Platform previews
-
-Windows now includes a per-user installer. macOS Apple silicon and Intel disk images, Linux X11 AppImage and tar.xz, and an Android APK provide repeated clicks or taps and ordered targets. See the platform support notes and native testing limits in platforms/README.md.
-
-Windows x86 packages
-
-Setup_x86.exe installs the 32-bit application. For portable use, extract Portable_x86.zip and open ClickAutomatorPro.exe with its app and runtime directories alongside it. Both x86 packages opened the dashboard on a Windows runner. A native 32-bit Windows launch remains unverified. Chrome Extension is the third row in the platform download table.

@@ -1,11 +1,11 @@
 # Click Automator Pro
 
-A Windows x86 and x64 app for repeating clicks, visiting screen positions in order, and recording and replaying mouse and keyboard workflows. The dashboard adapts to desktop, portrait and landscape windows.
+A Windows x64 app for repeating clicks, visiting screen positions in order, and recording and replaying mouse and keyboard workflows. The dashboard adapts to desktop, portrait and landscape windows.
 
 | Platform | Format | GitHub download |
 |---|---|---|
-| Windows x86 | Setup_x86.exe | [Download](https://github.com/Socialmania99/Click-Automator-Pro/releases/download/v2.0/Setup_x86.exe) |
-| Windows x86 | Portable_x86 (.zip) | [Download](https://github.com/Socialmania99/Click-Automator-Pro/releases/download/v2.0/Portable_x86.zip) |
+| Windows x64 | Setup | [Download](https://github.com/Socialmania99/Click-Automator-Pro/releases/download/v2.0/Click-Automator-Pro-v2.0-Setup.exe) |
+| Windows x64 | Portable ZIP | [Download](https://github.com/Socialmania99/Click-Automator-Pro/releases/download/v2.0/Click-Automator-Pro-v2.0-Windows-x64.zip) |
 | Chrome Extension | Extension (.zip) | [Download](https://github.com/Socialmania99/Click-Automator-Pro/releases/download/v2.0/Click-Automator-Pro-v2.0-Chrome.zip) |
 
 **[Download version v2.0 for Windows x64](https://github.com/Socialmania99/Click-Automator-Pro/releases/download/v2.0/Click-Automator-Pro-v2.0-Windows-x64.zip)** · [Project website](https://socialmania99.github.io/Click-Automator-Pro/) · [Release notes](https://github.com/Socialmania99/Click-Automator-Pro/releases/tag/v2.0)
@@ -14,7 +14,7 @@ A Windows x86 and x64 app for repeating clicks, visiting screen positions in ord
 
 ## Platform downloads
 
-The [platform download table](https://socialmania99.github.io/Click-Automator-Pro/downloads.html) checks the v2.0 GitHub Release and links each uploaded asset. Windows setup and portable, Apple silicon and Intel disk images, Linux X11 packages, Android and Chrome are listed. See [platform support](platforms/README.md) for requirements and verification.
+The [platform download table](https://socialmania99.github.io/Click-Automator-Pro/downloads.html) checks the v2.0 GitHub Release and links each uploaded asset. The release includes Windows x64 setup, Windows x64 portable and the Chrome extension.
 
 ## Install and try one click
 

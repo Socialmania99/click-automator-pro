@@ -1,7 +1,3 @@
-# Publish Click Automator Pro
+# Publishing v2.0
 
-The source is in the repository root, the extension is in extension/, and GitHub Pages serves main /docs. Enable that source in Settings → Pages.
-
-The release-assets folder in the GitHub kit contains all ten platform packages and SHA256SUMS-v2.0.txt. The Windows x86 installer, portable x86 ZIP and Chrome extension are the first three entries on the website. Upload the files under their existing names so the direct links resolve.
-
-The repository release workflow verifies checksums, creates the combined release ZIP and publishes the individual downloads and GitHub kit to the v2.0 release. It can be run from Actions after a draft release exists. Keep the Android signing key private.
+Place the Windows x64 installer, portable ZIP and Chrome extension in downloads/. Refresh SHA256SUMS-v2.0.txt there and in docs/assets/. Run the release workflow to verify the files and publish all four entries. The website is served from main /docs.
