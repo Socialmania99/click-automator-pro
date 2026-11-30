@@ -31,3 +31,7 @@ https://socialmania99.github.io/Click-Automator-Pro/
 ## Platform release assets
 
 Upload every file named in docs/assets/SHA256SUMS-v2.0.txt to the same v2.0 release, plus the checksum file. The current GitHub kit includes all these assets except the Windows setup executable, which is a separate download on the private platform page. Publish the source at the matching commit. The public downloads table discovers exact uploaded filenames from GitHub. If re-signing the APK, regenerate the checksum before publication.
+
+Windows x86 packages
+
+Setup_x86.exe installs the 32-bit application. For portable use, extract Portable_x86.zip and open ClickAutomatorPro.exe with its app and runtime directories alongside it. The x86 binaries were architecture-checked. A native 32-bit Windows launch remains unverified. Chrome Extension is the third row in the platform download table.

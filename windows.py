@@ -202,7 +202,7 @@ create_window = proto(
     PTR,
     PTR,
 )
-set_proc = proto(u, "SetWindowLongPtrW", RESULT, PTR, C.c_int, PTR)
+set_proc = proto(u, "SetWindowLongPtrW" if C.sizeof(PTR) == 8 else "SetWindowLongW", RESULT, PTR, C.c_int, PTR)
 call_proc = proto(u, "CallWindowProcW", RESULT, PTR, PTR, W.UINT, WPARAM, RESULT)
 register = proto(u, "RegisterHotKey", W.BOOL, PTR, C.c_int, W.UINT, W.UINT)
 unregister = proto(u, "UnregisterHotKey", W.BOOL, PTR, C.c_int)

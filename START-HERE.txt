@@ -33,3 +33,7 @@ The target must accept simulated desktop input. Windows can block input to eleva
 
 SOURCE AND AUDIT
 Source contains the Python modules, icon, tests and Windows build script. On Windows with 64-bit Python 3.12 installed, run Source\build.cmd to rebuild dist\ClickAutomatorPro.exe. Run the engine tests with python -m unittest discover -s tests from Source. Run python tests\gui_smoke.py on an isolated Windows desktop for the GUI regression tests. Audit.txt describes the checks actually run. Notices contains distribution licenses.
+
+Windows x86 packages
+
+Setup_x86.exe installs the 32-bit application. For portable use, extract Portable_x86.zip and open ClickAutomatorPro.exe with its app and runtime directories alongside it. The x86 binaries were architecture-checked. A native 32-bit Windows launch remains unverified. Chrome Extension is the third row in the platform download table.

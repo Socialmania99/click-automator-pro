@@ -1,3 +1,6 @@
+920fb1e0dbfb921faf1e4c370ff8b7212193a6a3fc648d70c62dd973eabff615  Setup_x86.exe
+b2131fb5d3cd409833afba80fc4a8561710e0408b71069ef31760f487db5d79d  Portable_x86.zip
+e95ab686d3e219f95cccb39c1ce3d5a06b55385f037ebe6c17281c6587e92629  Click-Automator-Pro-v2.0-Chrome.zip
 b63242d0f0f401dc9807aa73d2e978f7633a13fc3927afd46765508232ed27a0  Click-Automator-Pro-v2.0-Setup.exe
 c295b0281feea367633204eeb7d865380fbf43a7d7d5066880e440891fa553d3  Click-Automator-Pro-v2.0-Windows-x64.zip
 fafa684c15af1b82ba01abd912ef9e7faecf8e507c7c71e78695c0101473c14f  Click-Automator-Pro-v2.0-macOS-Apple-Silicon.dmg
@@ -5,4 +8,3 @@ c5e2a880f6f70e4bdb6cf66b36052135482d51f0436c9cfc5533a308ff41203a  Click-Automato
 3f0adca8980828591e0a5f0af78547f09026484cf50974d40cff45773dd4eba8  Click-Automator-Pro-v2.0-Linux-x86_64.AppImage
 e73935d62afcabe68f9b0f3eb47de04592c577dc213902b61268551e89d99bab  Click-Automator-Pro-v2.0-Linux-x86_64.tar.xz
 8b4f10198a59830ac8d31056febccd8f11ba21d276cb90ed6764d1c182e22941  Click-Automator-Pro-v2.0-Android.apk
-e95ab686d3e219f95cccb39c1ce3d5a06b55385f037ebe6c17281c6587e92629  Click-Automator-Pro-v2.0-Chrome.zip

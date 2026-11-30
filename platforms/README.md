@@ -9,3 +9,7 @@ The macOS packages have separate Go launchers targeting darwin/arm64 and darwin/
 Android requires API 26+. The APK was built against API 35 and signature-verified. It uses an explicitly enabled accessibility service to tap entered coordinates, with a visible Stop control. No screen contents or network permissions are requested. Device testing remains pending. Before public distribution, use your own securely retained signing key so future updates can use the same certificate.
 
 macOS, Linux and Android implement repeated actions and ordered positions. They do not include the entire Windows recorder, history and settings suite.
+
+Windows x86 packages
+
+Setup_x86.exe installs the 32-bit application. For portable use, extract Portable_x86.zip and open ClickAutomatorPro.exe with its app and runtime directories alongside it. The x86 binaries were architecture-checked. A native 32-bit Windows launch remains unverified. Chrome Extension is the third row in the platform download table.

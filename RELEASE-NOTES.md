@@ -29,3 +29,7 @@ c295b0281feea367633204eeb7d865380fbf43a7d7d5066880e440891fa553d3
 ## Platform previews
 
 Windows now includes a per-user installer. macOS Apple silicon and Intel disk images, Linux X11 AppImage and tar.xz, and an Android APK provide repeated clicks or taps and ordered targets. See the platform support notes and native testing limits in platforms/README.md.
+
+Windows x86 packages
+
+Setup_x86.exe installs the 32-bit application. For portable use, extract Portable_x86.zip and open ClickAutomatorPro.exe with its app and runtime directories alongside it. The x86 binaries were architecture-checked. A native 32-bit Windows launch remains unverified. Chrome Extension is the third row in the platform download table.
