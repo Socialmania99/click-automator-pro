@@ -27,3 +27,7 @@ https://socialmania99.github.io/Click-Automator-Pro/
 ## Chrome extension
 
 [Download the browser extension](https://github.com/Socialmania99/Click-Automator-Pro/releases/download/v2.0/Click-Automator-Pro-v2.0-Chrome.zip) or load the [extension folder](extension) unpacked. See the [installation, controls, limits and privacy guide](extension/README.md). Attach Click-Automator-Pro-v2.0-Chrome.zip alongside the Windows ZIP when publishing v2.0.
+
+## Platform release assets
+
+Upload every file named in docs/assets/SHA256SUMS-v2.0.txt to the same v2.0 release, plus the checksum file. The current GitHub kit includes all these assets except the Windows setup executable, which is a separate download on the private platform page. Publish the source at the matching commit. The public downloads table discovers exact uploaded filenames from GitHub. If re-signing the APK, regenerate the checksum before publication.

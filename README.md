@@ -6,6 +6,10 @@ A portable Windows x64 app for repeating clicks, visiting screen positions in or
 
 ![Click Automator Pro desktop dashboard](docs/assets/Dashboard.png)
 
+## Platform downloads
+
+The [platform download table](https://socialmania99.github.io/Click-Automator-Pro/downloads.html) checks the v2.0 GitHub Release and links each uploaded asset. Windows setup and portable, Apple silicon and Intel disk images, Linux X11 packages, Android and Chrome are listed. See [platform support](platforms/README.md) for requirements and verification.
+
 ## Install and try one click
 
 1. On 64-bit Windows 10 or 11, download the Windows ZIP above. Right-click it and choose **Extract All**.
