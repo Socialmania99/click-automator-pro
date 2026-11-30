@@ -1,0 +1,20 @@
+name: Publish verified release assets
+on: workflow_dispatch
+permissions:
+  contents: write
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Verify and publish v2.0
+        working-directory: downloads
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          sha256sum -c SHA256SUMS-v2.0.txt
+          mapfile -t names < <(cut -c67- SHA256SUMS-v2.0.txt)
+          zip -0 Click-Automator-Pro-v2.0-Release-Assets.zip "${names[@]}" SHA256SUMS-v2.0.txt
+          gh release upload v2.0 "${names[@]}" SHA256SUMS-v2.0.txt Click-Automator-Pro-v2.0-{Release-Assets,GitHub-Kit}.zip --clobber
+          gh release edit v2.0 --draft=false --latest --target "$GITHUB_SHA"
