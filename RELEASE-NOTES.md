@@ -20,8 +20,8 @@ The Windows executable passed seven standalone checks under Wine 10. The suite a
 c295b0281feea367633204eeb7d865380fbf43a7d7d5066880e440891fa553d3
 ```
 
-[Installation](https://socialmania99.github.io/Click-Automator-Pro/install.html) · [Guides](https://socialmania99.github.io/Click-Automator-Pro/guides.html) · [Privacy policy](https://socialmania99.github.io/Click-Automator-Pro/privacy.html)
+[Installation](https://socialmania99.github.io/click-automator-pro/install.html) · [Guides](https://socialmania99.github.io/click-automator-pro/guides.html) · [Privacy policy](https://socialmania99.github.io/click-automator-pro/privacy.html)
 
 ## Chrome extension
 
-[Download the browser extension](https://github.com/Socialmania99/Click-Automator-Pro/releases/download/v2.0/Click-Automator-Pro-v2.0-Chrome.zip) or load the [extension folder](extension) unpacked. See the [installation, controls, limits and privacy guide](extension/README.md). The extension ZIP is attached to this release.
+[Download the browser extension](https://github.com/Socialmania99/click-automator-pro/releases/download/v2.0/Click-Automator-Pro-v2.0-Chrome.zip) or load the [extension folder](extension) unpacked. See the [installation, controls, limits and privacy guide](extension/README.md). The extension ZIP is attached to this release.

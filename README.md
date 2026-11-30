@@ -4,17 +4,17 @@ A Windows x64 app for repeating clicks, visiting screen positions in order, and 
 
 | Platform | Format | GitHub download |
 |---|---|---|
-| Windows x64 | Setup | [Download](https://github.com/Socialmania99/Click-Automator-Pro/releases/download/v2.0/Click-Automator-Pro-v2.0-Setup.exe) |
-| Windows x64 | Portable ZIP | [Download](https://github.com/Socialmania99/Click-Automator-Pro/releases/download/v2.0/Click-Automator-Pro-v2.0-Windows-x64.zip) |
-| Chrome Extension | Extension (.zip) | [Download](https://github.com/Socialmania99/Click-Automator-Pro/releases/download/v2.0/Click-Automator-Pro-v2.0-Chrome.zip) |
+| Windows x64 | Setup | [Download](https://github.com/Socialmania99/click-automator-pro/releases/download/v2.0/Click-Automator-Pro-v2.0-Setup.exe) |
+| Windows x64 | Portable ZIP | [Download](https://github.com/Socialmania99/click-automator-pro/releases/download/v2.0/Click-Automator-Pro-v2.0-Windows-x64.zip) |
+| Chrome Extension | Extension (.zip) | [Download](https://github.com/Socialmania99/click-automator-pro/releases/download/v2.0/Click-Automator-Pro-v2.0-Chrome.zip) |
 
-**[Download version v2.0 for Windows x64](https://github.com/Socialmania99/Click-Automator-Pro/releases/download/v2.0/Click-Automator-Pro-v2.0-Windows-x64.zip)** · [Project website](https://socialmania99.github.io/Click-Automator-Pro/) · [Release notes](https://github.com/Socialmania99/Click-Automator-Pro/releases/tag/v2.0)
+**[Download version v2.0 for Windows x64](https://github.com/Socialmania99/click-automator-pro/releases/download/v2.0/Click-Automator-Pro-v2.0-Windows-x64.zip)** · [Project website](https://socialmania99.github.io/click-automator-pro/) · [Release notes](https://github.com/Socialmania99/click-automator-pro/releases/tag/v2.0)
 
 ![Click Automator Pro desktop dashboard](docs/assets/Dashboard.png)
 
 ## Platform downloads
 
-The [platform download table](https://socialmania99.github.io/Click-Automator-Pro/downloads.html) checks the v2.0 GitHub Release and links each uploaded asset. The release includes Windows x64 setup, Windows x64 portable and the Chrome extension.
+The [platform download table](https://socialmania99.github.io/click-automator-pro/downloads.html) checks the v2.0 GitHub Release and links each uploaded asset. The release includes Windows x64 setup, Windows x64 portable and the Chrome extension.
 
 ## Install and try one click
 
@@ -23,7 +23,7 @@ The [platform download table](https://socialmania99.github.io/Click-Automator-Pr
 3. Open a blank Notepad window. In **Single click**, choose **Follow current cursor** and set **Repeat** to one cycle.
 4. Point into the document and press **F8**. The default start delay is one second. **F6** stops an active run or recording. You can change both shortcuts in Settings.
 
-[Installation and SHA-256 verification](https://socialmania99.github.io/Click-Automator-Pro/install.html)
+[Installation and SHA-256 verification](https://socialmania99.github.io/click-automator-pro/install.html)
 
 ## What you can automate
 
@@ -37,9 +37,9 @@ Run for a set number of cycles, stop after a duration, or continue until stopped
 
 ## Documentation
 
-- [Workflow guides](https://socialmania99.github.io/Click-Automator-Pro/guides.html)
-- [Controls, file formats and troubleshooting](https://socialmania99.github.io/Click-Automator-Pro/docs.html)
-- [Privacy policy and local data removal](https://socialmania99.github.io/Click-Automator-Pro/privacy.html)
+- [Workflow guides](https://socialmania99.github.io/click-automator-pro/guides.html)
+- [Controls, file formats and troubleshooting](https://socialmania99.github.io/click-automator-pro/docs.html)
+- [Privacy policy and local data removal](https://socialmania99.github.io/click-automator-pro/privacy.html)
 - [Offline quick start](START-HERE.txt)
 - [v2.0 verification report](docs/assets/audit-v2.0.txt)
 - [Maintainer publishing guide](PUBLISHING.md)
@@ -64,4 +64,4 @@ The original project README identifies the project license as MIT. The bundled d
 
 ## Chrome extension
 
-[Download the browser extension](https://github.com/Socialmania99/Click-Automator-Pro/releases/download/v2.0/Click-Automator-Pro-v2.0-Chrome.zip) or load the [extension folder](extension) unpacked. See the [installation, controls, limits and privacy guide](extension/README.md). Attach Click-Automator-Pro-v2.0-Chrome.zip alongside the Windows ZIP when publishing v2.0.
+[Download the browser extension](https://github.com/Socialmania99/click-automator-pro/releases/download/v2.0/Click-Automator-Pro-v2.0-Chrome.zip) or load the [extension folder](extension) unpacked. See the [installation, controls, limits and privacy guide](extension/README.md). Attach Click-Automator-Pro-v2.0-Chrome.zip alongside the Windows ZIP when publishing v2.0.
