@@ -42,6 +42,7 @@ DESCRIPTIONS = {
     "Help": "Controls and shortcuts for desktop automation.",
 }
 DEFAULTS = dict(
+    appearance="dark",
     start="F8",
     stop="F6",
     delay="1",
@@ -253,8 +254,20 @@ class App:
         return translate(self.settings["language"], s)
 
     def style(self):
-        global FONT
-        FONT = ui.theme(self.root)
+        global FONT, NAVY, PAPER, INK, MUTED, LINE
+        FONT = ui.theme(self.root, self.settings["appearance"] == "light")
+        NAVY, PAPER, INK, MUTED, LINE = ui.NAV, ui.BG, ui.TEXT, ui.MUTED, ui.LINE
+        self.root.configure(bg=PAPER)
+
+    def toggle_appearance(self):
+        pending = {k:v.get() for k,v in self.pref_vars.items()} if self.mode == "Settings" else {}
+        self.settings["appearance"] = "light" if self.settings["appearance"] == "dark" else "dark"
+        self.persist()
+        self.style()
+        self.draw()
+        for k,value in pending.items():
+            if k != "appearance":
+                self.pref_vars[k].set(value)
 
     def hot_event(self, command):
         # WndProc can run while Tcl has released its thread state. Never call Tk here.
@@ -315,7 +328,7 @@ class App:
         brand = tk.Frame(nav, bg=NAVY)
         brand.pack(fill="x", padx=17, pady=(25, 28))
         mark = ui.label(brand, "", bg=NAVY)
-        ui.pict(mark, "cursor", size=21, color=NAVY, tile=ui.BLUE)
+        ui.brand_image(mark, self.settings["appearance"] == "light")
         mark.pack(side="left", padx=(0, 10))
         ui.label(brand, "Click Automator", size=11, bold=True, bg=NAVY).pack(anchor="w")
         ui.label(brand, "PRO", size=8, bold=True, fg=ui.BLUE, bg=NAVY).pack(anchor="w")
@@ -366,6 +379,7 @@ class App:
         body = ttk.Frame(self.root)
         self.body = body
         body.pack(side="left", fill="both", expand=True)
+        ui.gradient(body)
         heading = tk.Frame(body, bg=PAPER)
         self.heading = heading
         heading.pack(fill="x", padx=24, pady=(22, 16))
@@ -389,6 +403,11 @@ class App:
         self.view_menu = tk.Menu(self.view_button, tearoff=False)
         self.view_button.configure(menu=self.view_menu)
         self.view_button.pack(side="right", padx=(5, 0))
+        self.appearance_button = ttk.Button(heading, text="☾" if self.settings["appearance"] == "light" else "☀",
+                                            width=3, command=self.toggle_appearance, takefocus=True)
+        ui.pict(self.appearance_button, "moon" if self.settings["appearance"] == "light" else "sun",
+                size=17, color=INK)
+        self.appearance_button.pack(side="right", padx=3)
         self.status = ui.label(
             heading, "", bg=ui.ACTIVE, fg=ui.ACCENT, padx=10, pady=4, size=9, bold=True
         )
@@ -540,6 +559,7 @@ class App:
                     fill="x", padx=8 if compact else 24, before=self.body_line
                 )
         if tiny:
+            self.status.pack_forget()
             self.note.pack_forget()
         else:
             self.status.pack(side="right", before=self.heading_name)
@@ -991,11 +1011,11 @@ class App:
             text="  " + self.t("Record"),
             command=lambda: self.guard(self.begin_record),
         )
-        ui.pict(cap, "record", size=17, color="#ff797b")
+        ui.pict(cap, "record", size=17, color=ui.ACCENT)
         cap.configure(compound="left")
         cap.pack(side="left")
         self.record_clock = ui.label(
-            pad, "00:00.0", bg=ui.INPUT, fg="#ff9da0", size=14, bold=True
+            pad, "00:00.0", bg=ui.INPUT, fg=INK, size=14, bold=True
         )
         self.record_clock.pack(side="left", padx=10)
         self.record_total = ui.label(
@@ -1250,7 +1270,7 @@ class App:
         canvas = tk.Canvas(
             inner,
             height=116,
-            bg="#142330",
+            bg=ui.BG,
             highlightbackground=LINE,
             highlightthickness=1,
             cursor="crosshair",
@@ -1268,17 +1288,17 @@ class App:
             canvas.delete("all")
             w, h = canvas.winfo_width(), canvas.winfo_height()
             for x in range(0, w, 22):
-                canvas.create_line(x, 0, x, h, fill="#20303e")
+                canvas.create_line(x, 0, x, h, fill=ui.LINE)
             for y in range(0, h, 22):
-                canvas.create_line(0, y, w, y, fill="#20303e")
+                canvas.create_line(0, y, w, y, fill=ui.LINE)
             s, x0, y0 = metrics()
             canvas.create_rectangle(
                 x0,
                 y0,
                 x0 + width * s,
                 y0 + height * s,
-                fill="#1d3447",
-                outline="#476279",
+                fill=ui.INPUT,
+                outline=ui.MUTED,
             )
             previous = None
             for i, r in enumerate(self.targets, 1):

@@ -1,25 +1,19 @@
 """Shared visual controls for the Windows dashboard."""
 
+from pathlib import Path
 import tkinter as tk
 from tkinter import font, ttk
 
-from PIL import Image, ImageDraw, ImageTk
+from PIL import Image, ImageDraw, ImageTk, ImageOps
 
-NAV = "#0d131a"
-BG = "#10171f"
-CARD = "#19232d"
-INPUT = "#222f3b"
-LINE = "#30404d"
-TEXT = "#f1f5fa"
-MUTED = "#a6b5c5"
-BLUE = "#66b8ff"
-ACCENT = "#81c5ff"
-ACTIVE = "#1b344a"
+DARK = ("#0d0d0e","#131314","#1c1c1e","#28282b","#404044","#f6f6f7","#b5b5ba","#eeeeef","#fafafa","#343438")
+LIGHT = ("#ffffff","#f0f0f1","#fafafa","#ededee","#c3c3c6","#18181a","#515156","#252528","#151517","#dedee1")
+NAV, BG, CARD, INPUT, LINE, TEXT, MUTED, BLUE, ACCENT, ACTIVE = DARK
 FONT = "Segoe UI"
 
-
-def theme(root):
-    global FONT
+def theme(root, light=False):
+    global FONT, NAV, BG, CARD, INPUT, LINE, TEXT, MUTED, BLUE, ACCENT, ACTIVE
+    NAV, BG, CARD, INPUT, LINE, TEXT, MUTED, BLUE, ACCENT, ACTIVE = LIGHT if light else DARK
     families = {x.lower() for x in font.families(root)}
     FONT = next(
         (f for f in ("Segoe UI", "Open Sans", "DejaVu Sans") if f.lower() in families),
@@ -56,8 +50,8 @@ def theme(root):
     )
     s.map(
         "TButton",
-        background=[("disabled", CARD), ("active", "#314252")],
-        foreground=[("disabled", "#81909d")],
+        background=[("disabled", CARD), ("active", ACTIVE)],
+        foreground=[("disabled", MUTED)],
     )
     s.configure(
         "Primary.TButton",
@@ -71,7 +65,7 @@ def theme(root):
     )
     s.map(
         "Primary.TButton",
-        background=[("disabled", INPUT), ("active", "#97d0ff")],
+        background=[("disabled", INPUT), ("active", ACCENT)],
         foreground=[("disabled", MUTED), ("!disabled", NAV)],
     )
     for name in ("TEntry", "TCombobox"):
@@ -86,7 +80,7 @@ def theme(root):
         s.map(
             name,
             fieldbackground=[("disabled", CARD), ("readonly", INPUT)],
-            foreground=[("disabled", "#8796a5"), ("readonly", TEXT)],
+            foreground=[("disabled", MUTED), ("readonly", TEXT)],
             bordercolor=[("focus", BLUE)],
         )
     for name in ("TRadiobutton", "TCheckbutton"):
@@ -125,7 +119,7 @@ def theme(root):
     )
     s.map(
         "Segment.TRadiobutton",
-        background=[("selected", BLUE), ("active", "#344657")],
+        background=[("selected", BLUE), ("active", ACTIVE)],
         foreground=[("selected", NAV), ("disabled", MUTED)],
     )
     s.configure(
@@ -146,8 +140,9 @@ def theme(root):
     return FONT
 
 
-def icon(master, name, size=20, color=BLUE, tile=None):
+def icon(master, name, size=20, color=None, tile=None):
     """Render the same line icons at sidebar, heading and card sizes."""
+    color = color or BLUE
     ratio = 4
     im = Image.new("RGBA", (24 * ratio, 24 * ratio))
     d = ImageDraw.Draw(im)
@@ -171,7 +166,14 @@ def icon(master, name, size=20, color=BLUE, tile=None):
             coords(points), radius=ratio * radius, outline=color, width=2 * ratio
         )
 
-    if name == "cursor":
+    if name == "sun":
+        circle(12,12,4)
+        for ray in ((12,1,12,4),(12,20,12,23),(1,12,4,12),(20,12,23,12),(4,4,6,6),(18,18,20,20),(4,20,6,18),(18,6,20,4)):
+            line(*ray)
+    elif name == "moon":
+        d.ellipse(coords((3,3,21,21)), fill=color)
+        d.ellipse(coords((9,0,23,15)), fill=(0,0,0,0))
+    elif name == "cursor":
         line(5, 3, 19, 13, 13, 14, 16, 20, 13, 22, 10, 15, 6, 19, 5, 3)
     elif name == "targets":
         line(6, 6, 18, 10, 9, 19)
@@ -254,12 +256,12 @@ def pict(widget, name, **kw):
     widget.icon_image = image
 
 
-def label(parent, text, fg=TEXT, bg=CARD, size=10, bold=False, **kw):
+def label(parent, text, fg=None, bg=None, size=10, bold=False, **kw):
     return tk.Label(
         parent,
         text=text,
-        fg=fg,
-        bg=bg,
+        fg=fg or TEXT,
+        bg=bg or CARD,
         font=(FONT, size, "bold" if bold else "normal"),
         anchor="w",
         justify="left",
@@ -503,3 +505,25 @@ def scroll_area(parent, padding=8, floor=285):
 
     content.bind("<Map>", lambda _: wire(content))
     return canvas, content
+
+def brand_image(widget, light):
+    with Image.open(Path(__file__).with_name("app_icon.ico")) as icon:
+        image = icon.convert("RGBA").resize((38,38), Image.Resampling.LANCZOS)
+    if light:
+        alpha = image.getchannel("A")
+        image = ImageOps.invert(image.convert("RGB"))
+        image.putalpha(alpha)
+    widget.icon_image = ImageTk.PhotoImage(image, master=widget)
+    widget.configure(image=widget.icon_image)
+
+def gradient(parent):
+    canvas = tk.Canvas(parent, highlightthickness=0, height=4, bd=0)
+    canvas.place(x=0, y=0, relwidth=1)
+    def paint(event):
+        canvas.delete("all")
+        start, end = int(NAV[1:3],16), int(LINE[1:3],16)
+        for i in range(64):
+            shade = round(start+(end-start)*i/63)
+            canvas.create_rectangle(event.width*i/64, 0, event.width*(i+1)/64+1, 4,
+                                    fill=f"#{shade:02x}{shade:02x}{shade:02x}", outline="")
+    canvas.bind("<Configure>",paint)

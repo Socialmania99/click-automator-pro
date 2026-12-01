@@ -30,3 +30,11 @@ chrome.commands.onCommand.addListener(async cmd=>{
     }
   } catch(e){console.warn(e.message);}
 });
+
+function toolbarTheme(theme) {
+  return chrome.action.setIcon({path: theme === 'light' ? 'logo-light.png' : 'logo-dark.png'});
+}
+chrome.storage.onChanged.addListener((changes, area) => {
+  if (area === 'local' && changes.theme) toolbarTheme(changes.theme.newValue);
+});
+chrome.runtime.onStartup.addListener(async () => toolbarTheme((await chrome.storage.local.get('theme')).theme));

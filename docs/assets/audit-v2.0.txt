@@ -1,36 +1,8 @@
-Click Automator Pro v2.0 for Windows x64
-Responsive dashboard audit, 30 November 2026
+Click Automator Pro v2.0 | Monochrome dashboard audit
 
-Windows executable SHA-256
-55af6b26a991e1251288ec2aa9310e5fb4b2b09db87ab46b112e8fd82c62796f
+Windows x64 executable SHA-256
+6418c4b438f4601267e0252e84f769529baf93b0c92668af453c02bac70e0861
 
-Test environment
-Windows x64 CPython, Tcl/Tk and the standalone PyInstaller executable running under Wine 10. The screenshots inside the ZIP were captured from the packaged app. Physical Windows tablets, mixed-DPI monitors and native Windows 10/11 hardware were not tested. The executable is unsigned.
+Windows CPython under Wine passed 21 engine tests and 12 GUI tests. Additional checks covered both themes, persisted appearance, unsaved settings and responsive screenshots. Screenshots were captured from the updated Python application. Native Windows hardware was not exercised. The executable is unsigned.
 
-Window layout and controls
-Tested all five dashboard pages at 240 × 160, 320 × 568, 390 × 740, 540 × 540, 740 × 390, 1200 × 270 and 1070 × 716. Checked that the header navigation and run controls remained reachable. Checked that switching between presets and rotating the window retained pending edits, active playback and the ability to stop. Verified restoration of the last normal size in the standalone profile after exit.
-
-Code and functional checks
-Python source compilation and Ruff checks for syntax, imports and undefined names passed. All 21 engine tests and all 12 dashboard tests passed. The engine tests cover click order, repeats, holds, cancellation, JSON compatibility, validation and persistence. The GUI tests also cover navigation, history, failed starts, shortcuts, point sequence, timing and settings.
-
-External input and integration
-PASS dashboard single click delivered two middle presses and releases to separate process
-PASS multi-target double-left, then right click on two distinct points
-PASS global F6 interrupted a 60-second hold and released the left button
-PASS global F8 stops physical drag, wheel, middle button and Shift+A capture; JSON reload
-PASS recorded gesture replays into separate receiver at 2×
-PASS custom Ctrl+X starts the selected mode while the receiver has focus
-PASS hotkey collision rollback and macro shortcut conflict checks
-PASS zoomable screenshot picker returned two distinct desktop points
-PASS all four views render in eight dashboard languages
-
-Packaged executable with a fresh user profile
-PASS packaged GUI started from standalone executable
-PASS captured the packaged dashboard (1070, 716)
-PASS standalone window reflow Portrait 390 740
-PASS standalone window reflow Landscape 740 390
-PASS standalone default profile applied one left click through global F8
-PASS packaged per-mode history and fresh 100 ms profile
-PASS packaged exit, persisted settings and released resources
-
-The v2.0 executable version resource was updated after the functional audit. Its bundled application payload was verified byte-for-byte against the tested build.
+Chromium checks covered the six website pages and extension interface with a storage fixture.

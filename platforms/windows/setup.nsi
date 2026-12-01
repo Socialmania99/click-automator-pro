@@ -1,5 +1,7 @@
 Target amd64-unicode
 Unicode True
+Icon "app_icon.ico"
+UninstallIcon "app_icon.ico"
 Name "Click Automator Pro v2.0"
 OutFile "Click-Automator-Pro-v2.0-Setup.exe"
 RequestExecutionLevel user

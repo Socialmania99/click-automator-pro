@@ -1,3 +1,3 @@
-b63242d0f0f401dc9807aa73d2e978f7633a13fc3927afd46765508232ed27a0  Click-Automator-Pro-v2.0-Setup.exe
-c295b0281feea367633204eeb7d865380fbf43a7d7d5066880e440891fa553d3  Click-Automator-Pro-v2.0-Windows-x64.zip
-e95ab686d3e219f95cccb39c1ce3d5a06b55385f037ebe6c17281c6587e92629  Click-Automator-Pro-v2.0-Chrome.zip
+c0038ea8ecd3906ba103a45c41f88a17d283e825c9b334f263957d1040dcc500  Click-Automator-Pro-v2.0-Setup.exe
+d14f450741282547e921a21e2fa228bafa12912b9318851d88b2ace82b18eaa2  Click-Automator-Pro-v2.0-Windows-x64.zip
+1a70e38d1b5cc74be5aede3f7693bf05b625a346e5a97fad91ea5cdf18af5c56  Click-Automator-Pro-v2.0-Chrome.zip

@@ -17,7 +17,7 @@ The Windows executable passed seven standalone checks under Wine 10. The suite a
 **SHA-256 of the Windows ZIP**
 
 ```
-c295b0281feea367633204eeb7d865380fbf43a7d7d5066880e440891fa553d3
+d14f450741282547e921a21e2fa228bafa12912b9318851d88b2ace82b18eaa2
 ```
 
 [Installation](https://socialmania99.github.io/click-automator-pro/install.html) · [Guides](https://socialmania99.github.io/click-automator-pro/guides.html) · [Privacy policy](https://socialmania99.github.io/click-automator-pro/privacy.html)
@@ -25,3 +25,7 @@ c295b0281feea367633204eeb7d865380fbf43a7d7d5066880e440891fa553d3
 ## Chrome extension
 
 [Download the browser extension](https://github.com/Socialmania99/click-automator-pro/releases/download/v2.0/Click-Automator-Pro-v2.0-Chrome.zip) or load the [extension folder](extension) unpacked. See the [installation, controls, limits and privacy guide](extension/README.md). The extension ZIP is attached to this release.
+
+## Appearance
+
+Use the sun or moon button to switch between graphite and light gray. Windows keeps the preference in your app profile, the Chrome popup and dashboard share it in extension storage, and the website remembers it in this browser.

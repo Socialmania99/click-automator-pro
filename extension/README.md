@@ -21,3 +21,7 @@ The extension requests activeTab, scripting and storage. It injects its runner a
 ## Verification
 
 Chromium fixture tests exercised the production page runner for counted repeat clicks, picking and replay, recording and replay, and continuous cancellation. Popup and dashboard theme tests used fixture storage. Browser policy in the test environment blocked installing the unpacked extension, so the complete toolbar activation and Chrome permission flow still needs a test in an installation allowing unpacked extensions.
+
+## Appearance
+
+Use the sun or moon button to switch between graphite and light gray. Windows keeps the preference in your app profile, the Chrome popup and dashboard share it in extension storage, and the website remembers it in this browser.
