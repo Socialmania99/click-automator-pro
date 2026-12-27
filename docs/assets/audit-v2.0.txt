@@ -1,8 +1,0 @@
-Click Automator Pro v2.0 | Monochrome dashboard audit
-
-Windows x64 executable SHA-256
-6418c4b438f4601267e0252e84f769529baf93b0c92668af453c02bac70e0861
-
-Windows CPython under Wine passed 21 engine tests and 12 GUI tests. Additional checks covered both themes, persisted appearance, unsaved settings and responsive screenshots. Screenshots were captured from the updated Python application. Native Windows hardware was not exercised. The executable is unsigned.
-
-Chromium checks covered the six website pages and extension interface with a storage fixture.
